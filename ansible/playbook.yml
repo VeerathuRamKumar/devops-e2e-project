@@ -1,0 +1,12 @@
+- name: Basic Ubuntu host setup (learning example)
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Ensure apt cache is updated
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Install curl
+      ansible.builtin.apt:
+        name: curl
+        state: present
